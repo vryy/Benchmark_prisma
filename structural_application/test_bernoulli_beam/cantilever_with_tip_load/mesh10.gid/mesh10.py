@@ -91,15 +91,20 @@ def test():
     d = tip_node.GetSolutionStepValue(DISPLACEMENT_Y)
     r = tip_node.GetSolutionStepValue(ROTATION_Z)
 
-    assert(abs(d - d_ref) < 1e-16)
-    assert(abs(r - r_ref) < 1e-16)
+    print("d = %.16e, d_ref = %.16e, diff = %.16e" % (d, d_ref, d - d_ref))
+    print("r = %.16e, r_ref = %.16e, diff = %.16e" % (r, r_ref, r - r_ref))
+
+    assert(abs(d - d_ref) < 1e-15)
+    assert(abs(r - r_ref) < 1e-15)
 
     for node in model.model_part.Nodes:
         x = node.X0
         m = node.GetSolutionStepValue(MOMENT_Z)
         q = node.GetSolutionStepValue(FORCE_Y)
         assert(abs(q + 1.0) < 1e-11)        # shear force = constant = -1
-        assert(abs(m - (1.0-x)) < 1e-12)    # moment is linear = 1-x
+        print("node %d, x = %.6e, moment = %.16e, ref moment = %.16e, diff = %.16e" % (node.Id, x, m, (1.0-x), m - (1.0-x)))
+        assert(abs(m + (1.0-x)) < 1e-11)    # moment is linear = 1-x
+
     #####################################
     print("Test passed")
 

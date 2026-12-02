@@ -1,13 +1,4 @@
 ##################################################################
-######################## include.py   ############################
-##################################################################
-##### ekate - Enhanced KRATOS for Advanced Tunnel Enineering #####
-##### copyright by CIMNE, Barcelona, Spain                   #####
-#####          and Institute for Structural Mechanics, RUB   #####
-##### all rights reserved                                    #####
-##################################################################
-##################################################################
-##################################################################
 ##################################################################
 from __future__ import absolute_import
 import sys
@@ -24,6 +15,7 @@ from KratosMultiphysics.MKLSolversApplication import *
 from KratosMultiphysics.LayerApplication import *
 kernel = Kernel()   #defining kernel
 ##################################################################
+import structural_solver_advanced
 ##################################################################
 class Model:
     def __init__( self, problem_name, path, results_path, logging=True ):
@@ -54,7 +46,6 @@ class Model:
         self.rel_tol =        1e-06
 
         ## generating solver
-        import structural_solver_advanced
         self.solver = structural_solver_advanced.SolverAdvanced( self.model_part, self.analysis_parameters, self.abs_tol, self.rel_tol )
         self.AddVariables( self.model_part )
         ##################################################################
@@ -101,6 +92,9 @@ class Model:
         self.output_nodal_variables.append(DISPLACEMENT)
         self.output_nodal_variables.append(ROTATION)
 
+        self.output_intpt_variables.append(NORMAL_FORCE)
+        self.output_intpt_variables.append(BENDING_MOMENT)
+
         ##################################################################
         ## ADD DOFS ######################################################
         ##################################################################
@@ -124,26 +118,21 @@ class Model:
 
 
     def AddDofsForNodes(self, nodes):
-        import structural_solver_advanced
         structural_solver_advanced.AddDofsForNodes( nodes )
 
     def AddDofs(self, model_part):
-        import structural_solver_advanced
         structural_solver_advanced.AddDofs( model_part )
 
     def AddDofsForNode(self, node):
-        import structural_solver_advanced
         structural_solver_advanced.AddDofsForNode( node )
 
     def AddVariables(self, model_part):
-        import structural_solver_advanced
         structural_solver_advanced.AddVariables( model_part )
 
     def SetModelPart(self, model_part):
         self.model_part = model_part
 
         ## generating solver
-        import structural_solver_advanced
         self.solver = structural_solver_advanced.SolverAdvanced( self.model_part, self.analysis_parameters, self.abs_tol, self.rel_tol )
         (self.solver).CalculateReactionFlag = False
         ##################################################################

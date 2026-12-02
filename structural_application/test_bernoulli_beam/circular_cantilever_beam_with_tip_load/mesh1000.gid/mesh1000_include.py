@@ -332,7 +332,7 @@ class Model:
         inertia = Matrix(2, 2)
         inertia[0,0] = b*h**3/12
         inertia[1,1] = h*b**3/12
-        inertia[0,1] = 0.0
+        inertia[0,1] = 1e-10
         print("inertia:", b*h**3/12)
         self.model_part.Properties[1].SetValue(LOCAL_INERTIA,          inertia )
         print("Beam material selected for TrussProperties, description: beam")
