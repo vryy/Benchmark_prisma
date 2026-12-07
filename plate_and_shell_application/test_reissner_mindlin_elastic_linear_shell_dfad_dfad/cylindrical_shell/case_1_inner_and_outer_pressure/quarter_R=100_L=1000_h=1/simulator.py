@@ -9,6 +9,8 @@ def compute_L2_error(model, p, E, nu, h, R):
     Rb = R / h
     pb = p*h / (E/(2*(1.0+nu)))
     uref1 = pb/(4*Rb) * ((Rb**2-0.25)**2/Rb + (1.0-2.0*nu)*(Rb**2+0.25)*Rb)
+    nom = 0.0
+    denom = 0.0
     for elem in model.model_part.Elements:
         u = elem.CalculateOnIntegrationPoints(LOCAL_PROJECTED_DISPLACEMENT, model.model_part.ProcessInfo)
         # print(u)
@@ -16,8 +18,6 @@ def compute_L2_error(model, p, E, nu, h, R):
         w = elem.CalculateOnIntegrationPoints(INTEGRATION_WEIGHT, model.model_part.ProcessInfo)
         j0 = elem.CalculateOnIntegrationPoints(JACOBIAN_0, model.model_part.ProcessInfo)
         # print(q)
-        nom = 0.0
-        denom = 0.0
         # print("elem %d --------" % elem.Id)
         for i in range(0, len(q)):
             r = math.sqrt(q[i][1]**2 + q[i][2]**2)
