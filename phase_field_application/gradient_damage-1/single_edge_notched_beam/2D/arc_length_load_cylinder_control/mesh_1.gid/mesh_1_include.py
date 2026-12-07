@@ -88,6 +88,7 @@ class Model:
         self.analysis_parameters['convergence_criteria'] = "displacement"
         self.analysis_parameters['list_dof'] = True
         self.analysis_parameters['log_residuum'] = logging
+        self.analysis_parameters['log_lambda'] = logging
 
         self.abs_tol =        1e-10
         self.rel_tol =        1e-10

@@ -74,7 +74,6 @@ def main(output=True):
     move_mesh_flag = False
     strategy = ResidualBasedNewtonRaphsonStrategy(mp, scheme, linear_solver, convergence_criterion, builder_and_solver, max_iters, compute_reactions,reform_step_dofs, move_mesh_flag)
     # strategy = ResidualBasedLinearStrategy(mp, scheme, linear_solver, builder_and_solver,False,False,False,False)
-    strategy.SetEchoLevel(2)
     strategy.Initialize()
     strategy.Check()
     strategy.Solve()
