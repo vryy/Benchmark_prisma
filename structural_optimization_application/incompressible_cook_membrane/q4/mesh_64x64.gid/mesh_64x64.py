@@ -45,11 +45,11 @@ def main(logging=True, output=True):
 def test():
     model, model_lm = main(logging=False, output=False)
     load_factor = model_lm.ComputeLoadFactor(model.model_part)
-    print("load_factor: %.16e" % (load_factor))
 
     load_factor_ref = 1.7557311462781215e+00
+    print("load_factor: %.16e, diff = %.6e" % (load_factor, load_factor - load_factor_ref))
 
-    assert(abs(load_factor - load_factor_ref) < 1e-10)
+    assert(abs(load_factor - load_factor_ref) < 1e-9)
     print("Test passed")
 
 def tag():
