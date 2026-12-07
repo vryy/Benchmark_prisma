@@ -18,7 +18,7 @@ def SetDisplacement(model_part, lmbda):
             node.SetSolutionStepValue(PRESCRIBED_DISPLACEMENT_X, 1.0e-1)
             node.SetSolutionStepValue(DISPLACEMENT_X, lmbda*1.0e-1)
 
-def main(output=True, logging=True):
+def main(output=True, logging=True, nreps=15):
 
     model = square1_q9_include.Model('square1_q9',os.getcwd()+"/",os.getcwd()+"/",logging=logging)
     model.InitializeModel()
@@ -58,7 +58,7 @@ def main(output=True, logging=True):
 
     step_list = []
     step_list.append([1, 1.0e-4])
-    step_list.append([5, 1.0e-5])
+    step_list.append([nreps, 1.0e-5])
     for tmp in step_list:
         nsteps = tmp[0]
         model.solver.solver.arc_length_control_process.GetConstraint().SetRadius(tmp[1])
@@ -81,95 +81,6 @@ def main(output=True, logging=True):
 
             step += 1
 
-    # ## loading using energy release control
-    # new_arc_length_control_process = ArcLengthControlProcess(ArcLengthDisplacementControlEnergyReleaseConstraint(1.0e-1))
-    # model.solver.solver.SetArcLengthControlProcess(new_arc_length_control_process)
-
-    # step_list = []
-    # step_list.append([1, 1.0e-4])
-    # for tmp in step_list:
-    #     nsteps = tmp[0]
-    #     model.solver.solver.arc_length_control_process.GetConstraint().SetRadius(tmp[1])
-    #     for i in range(0, nsteps):
-    #         print("Load step " + str(step + 1) + " starts")
-    #         time += delta_time
-    #         model.SolveModel(time)
-    #         # model.WriteOutput(time)
-    #         print("Load step " + str(step + 1) + " completed")
-
-    #         disp = model.model_part.Nodes[9].GetSolutionStepValue(DISPLACEMENT_X)
-    #         damage = model.model_part.Elements[1].CalculateOnIntegrationPoints(DAMAGE, model.model_part.ProcessInfo)
-    #         ifile.write(str(step+1) + "\t" + str(disp) + "\t" + str(damage[0][0]) + "\n")
-    #         ifile.flush()
-
-    #         ifile2.write(str(step+1) + "\t" + str(disp) + "\t" + str(model.model_part.Nodes[1].GetSolutionStepValue(REACTION_X)) + "\n")
-    #         ifile2.flush()
-
-    #         step += 1
-
-    # ## unloading
-    # lambda_current = model.solver.solver.arc_length_control_process.GetLambda()
-    # print("Lambda at the end of loading: " + str(lambda_current))
-    # delta_lambda = -lambda_current / 100.0
-    # model.solver.solver.DeactivateArcLengthControl() # deactivate arc-length, load is user-controlled
-    # for i in range(0, 50):
-    #     lambda_current += delta_lambda
-    #     SetLoad(model.model_part, lambda_current)
-    #     model.solver.solver.arc_length_control_process.Update(delta_lambda)
-
-    #     print("Unload step " + str(step + 1) + " starts")
-    #     time += delta_time
-    #     model.SolveModel(time)
-    #     # model.WriteOutput(time)
-    #     print("Unload step " + str(step + 1) + " completed")
-
-    #     disp = model.model_part.Nodes[9].GetSolutionStepValue(DISPLACEMENT_X)
-    #     damage = model.model_part.Elements[1].CalculateOnIntegrationPoints(DAMAGE, model.model_part.ProcessInfo)
-    #     ifile.write(str(step+1) + "\t" + str(disp) + "\t" + str(damage[0][0]) + "\n")
-    #     ifile.flush()
-
-    #     ifile2.write(str(step+1) + "\t" + str(disp) + "\t" + str(model.model_part.Nodes[1].GetSolutionStepValue(REACTION_X)) + "\n")
-    #     ifile2.flush()
-
-    #     step += 1
-
-    # lambda_current = model.solver.solver.arc_length_control_process.GetLambda()
-    # print("Lambda at the end of unloading: " + str(lambda_current))
-
-    # ## reloading
-    # step_list = []
-    # step_list.append([100, 4.0e-6])
-    # model.solver.solver.ActivateArcLengthControl()
-    # first_reload = True
-    # for tmp in step_list:
-    #     nsteps = tmp[0]
-    #     model.solver.solver.arc_length_control_process.SetRadius(tmp[1])
-    #     for i in range(0, nsteps):
-    #         if first_reload:
-    #             model.solver.solver.arc_length_control_process.SetForcedForward(True)
-    #             first_reload = False
-    #         else:
-    #             model.solver.solver.arc_length_control_process.SetForcedForward(False)
-
-    #         print("Reload step " + str(step + 1) + " starts")
-    #         time += delta_time
-    #         model.SolveModel(time)
-    #         # model.WriteOutput(time)
-    #         print("Reload step " + str(step + 1) + " completed")
-
-    #         disp = model.model_part.Nodes[9].GetSolutionStepValue(DISPLACEMENT_X)
-    #         damage = model.model_part.Elements[1].CalculateOnIntegrationPoints(DAMAGE, model.model_part.ProcessInfo)
-    #         ifile.write(str(step+1) + "\t" + str(disp) + "\t" + str(damage[0][0]) + "\n")
-    #         ifile.flush()
-
-    #         ifile2.write(str(step+1) + "\t" + str(disp) + "\t" + str(model.model_part.Nodes[1].GetSolutionStepValue(REACTION_X)) + "\n")
-    #         ifile2.flush()
-
-    #         step += 1
-
-    # lambda_current = model.solver.solver.arc_length_control_process.GetLambda()
-    # print("Lambda at the end of reloading: " + str(lambda_current))
-
     if logging:
         ifile.close()
         ifile2.close()
@@ -177,7 +88,7 @@ def main(output=True, logging=True):
     return model
 
 def test():
-    model = main(logging=False, output=False)
+    model = main(logging=False, output=False, nreps=5)
 
     ### pytesting results
     tol = 1.0e-6
